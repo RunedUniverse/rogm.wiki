@@ -38,14 +38,14 @@ can be freely combined with any other **Database Module**.
 The Parser Packages provide the ability to serialize/deserialize Objects to/from Strings.
 
 available Parser Packages:
-+ [JSON](packages/Parser-Packages.md#json)
++ [JSON](Parser-Packages.md#json)
 
 ### Language
 The Language Packages are used to translate any IFilter
 to the respective Database Language.
 
 available Language Packages:
-+ [Cypher](packages/Language-Packages.md#cypher)
++ [Cypher](Language-Packages.md#cypher)
 
 ### Database Module
 The Database Module Packages are the Connectors to their respective Databases.
@@ -53,7 +53,7 @@ Every Database Module has it's own Configuration which is usually prefixed with
 the Database-Name. Additionally the Database Module references the required **Language** and **Parser Package**.
 
 available Database Modules:
-+ [Neo4j](packages/Database-Module-Packages#neo4j)
++ [Neo4j](Database-Module-Packages#neo4j)
 
 ### Passive Module
 The Passive Module Packages provide additional features.

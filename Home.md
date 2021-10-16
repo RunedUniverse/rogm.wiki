@@ -38,14 +38,14 @@ can be freely combined with any other **Database Module**.
 The Parser Packages provide the ability to serialize/deserialize Objects to/from Strings.
 
 available Parser Packages:
-+ [JSON](Parser-Packages.md#json)
++ [JSON](Parser-Packages#json)
 
 ### Language
 The Language Packages are used to translate any IFilter
 to the respective Database Language.
 
 available Language Packages:
-+ [Cypher](Language-Packages.md#cypher)
++ [Cypher](Language-Packages#cypher)
 
 ### Database Module
 The Database Module Packages are the Connectors to their respective Databases.

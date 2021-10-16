@@ -44,9 +44,9 @@ import net.runeduniverse.libs.rogm.annotations.*;
 @NodeEntity
 public abstract class AEntity {
 
-	@Id
-	@GeneratedValue
-	private Long id;
+  @Id
+  @GeneratedValue
+  private Long id;
 
   public Long getId(){
     return this.id;
@@ -62,9 +62,9 @@ import net.runeduniverse.libs.rogm.annotations.*;
 @RelationshipEntity
 public abstract class ARelationEntity {
 
-	@Id
-	@GeneratedValue
-	private Long id;
+  @Id
+  @GeneratedValue
+  private Long id;
 }
 ```
 
@@ -77,48 +77,48 @@ import net.runeduniverse.libs.rogm.annotations.*;
 
 public class Person extends AEntity {
 
-	private String firstName;
-	private String lastName;
-	private boolean fictional;
+  private String firstName;
+  private String lastName;
+  private boolean fictional;
 
   public Person(){
   }
 
-	public Person(String firstName, String lastName) {
-		this.firstName = firstName;
-		this.lastName = lastName;
-	}
+  public Person(String firstName, String lastName) {
+    this.firstName = firstName;
+    this.lastName = lastName;
+  }
 
-	public Person(String firstName, String lastName, boolean fictional) {
-		this.firstName = firstName;
-		this.lastName = lastName;
-		this.fictional = fictional;
-	}
+  public Person(String firstName, String lastName, boolean fictional) {
+    this.firstName = firstName;
+    this.lastName = lastName;
+    this.fictional = fictional;
+  }
 
-	@PreSave
-	private void preSave() {
-		System.out.println("[PRE-SAVE] " + toString());
-	}
+  @PreSave
+  private void preSave() {
+    System.out.println("[PRE-SAVE] " + toString());
+  }
 
-	@PostSave
-	private void postSave() {
-		System.out.println("[POST-SAVE] " + toString());
-	}
+  @PostSave
+  private void postSave() {
+    System.out.println("[POST-SAVE] " + toString());
+  }
 
-	@PostLoad
-	private void postLoad() {
-		System.out.println("[POST-LOAD] " + toString());
-	}
+  @PostLoad
+  private void postLoad() {
+    System.out.println("[POST-LOAD] " + toString());
+  }
 
-	@PreDelete
-	public void preDelete() {
-		System.out.println("[PRE-DELETE] " + toString());
-	}
+  @PreDelete
+  public void preDelete() {
+    System.out.println("[PRE-DELETE] " + toString());
+  }
 
-	@PostDelete
-	public void postDelete() {
-		System.out.println("[POST-DELETE] " + toString());
-	}
+  @PostDelete
+  public void postDelete() {
+    System.out.println("[POST-DELETE] " + toString());
+  }
 }
 ```
 
@@ -134,15 +134,15 @@ import net.example.model.relations.ActorPlaysPersonRelation;
 public class Actor extends Person {
 
   public Actor() {
-		super();
-	}
-
-  public Actor(String firstName, String lastName, boolean fictional) {
-		super(firstName, lastName, fictional);
+    super();
   }
 
-	@Relationship
-	private Set<ActorPlaysPersonRelation> plays = new HashSet<>();
+  public Actor(String firstName, String lastName, boolean fictional) {
+    super(firstName, lastName, fictional);
+  }
+
+  @Relationship
+  private Set<ActorPlaysPersonRelation> plays = new HashSet<>();
 
   public Set<ActorPlaysPersonRelation> getPlays(){
     return this.plays;
@@ -164,17 +164,17 @@ import net.example.model.Person;
 public class ActorPlaysPersonRelation extends ARelationEntity {
 
   public ActorPlaysPersonRelation() {
-	}
-
-	public ActorPlaysPersonRelation(Actor actor, Person person) {
-		this.actor = actor;
-		this.person = person;
   }
 
-	@StartNode
-	private Actor actor;
-	@TargetNode
-	private Person person;
+  public ActorPlaysPersonRelation(Actor actor, Person person) {
+    this.actor = actor;
+    this.person = person;
+  }
+
+  @StartNode
+  private Actor actor;
+  @TargetNode
+  private Person person;
 }
 ```
 
@@ -194,65 +194,65 @@ import net.example.model.relations.ActorPlaysPersonRelation;
 
 public class Tutorial {
 
-	private static Configuration config;
+  private static Configuration config;
 
-	private static Actor ashley;
-	private static Person ellie;
+  private static Actor ashley;
+  private static Person ellie;
 
-	public static void main(String[] args) {
-		config = new Neo4jConfiguration("localhost").addPackage("net.example.model")
-				.addPackage("net.example.model.relations")
-				.addClassLoader(Tutorial.class.getClassLoader());
+  public static void main(String[] args) {
+    config = new Neo4jConfiguration("localhost").addPackage("net.example.model")
+        .addPackage("net.example.model.relations")
+        .addClassLoader(Tutorial.class.getClassLoader());
 
-		config.setUser("user");
-		config.setPassword("<password>");
+    config.setUser("user");
+    config.setPassword("<password>");
 
-		try (Session session = Session.create(config)) {
+    try (Session session = Session.create(config)) {
 
-			createAshley(session);
-			letAshleyPlayEllie(session);
-			forgetAshleyAndEllie(session);
-			loadEllie(session);
-			deleteEllie(session);
+      createAshley(session);
+      letAshleyPlayEllie(session);
+      forgetAshleyAndEllie(session);
+      loadEllie(session);
+      deleteEllie(session);
 
-		} catch (Exception e) {
-			e.printStackTrace();
-		}
+    } catch (Exception e) {
+      e.printStackTrace();
+    }
+  }
+
+  // save -> save Entity
+  public static void createAshley(Session session) {
+    ashley = new Actor("Ashley", "Johnson", false);
+    session.save(ashley);
+  }
+
+  // save(entity, depth) -> save Entity up to 2 layers deep
+  public static void letAshleyPlayEllie(Session session) {
+    ellie = new Person("Ellie", "", true);
+
+    ashley.getPlays()
+        .add(new ActorPlaysPersonRelation(ashley, ellie));
+    session.save(ashley, 2);
 	}
 
-	// save -> save Entity
-	public static void createAshley(Session session) {
-		ashley = new Actor("Ashley", "Johnson", false);
-		session.save(ashley);
-	}
+  // unload() -> drops the entities from buffer
+  public static void forgetAshleyAndEllie(Session session) {
+    Set<Object> entities = new HashSet<>();
+    entities.add(ashley);
+    entities.add(ellie);
+    for (Object obj : ashley.getPlays())
+      entities.add(obj);
+      session.unloadAll(entities);
+  }
 
-	// save(entity, depth) -> save Entity up to 2 layers deep
-	public static void letAshleyPlayEllie(Session session) {
-		ellie = new Person("Ellie", "", true);
+  // loads Entity from Database using the still saved ID
+  public static void loadEllie(Session session) {
+    ellie = session.load(Person.class, ellie.getId(), 2);
+  }
 
-		ashley.getPlays()
-				.add(new ActorPlaysPersonRelation(ashley, ellie));
-		session.save(ashley, 2);
-	}
-
-	// unload() -> drops the entities from buffer
-	public static void forgetAshleyAndEllie(Session session) {
-		Set<Object> entities = new HashSet<>();
-		entities.add(ashley);
-		entities.add(ellie);
-		for (Object obj : ashley.getPlays())
-			entities.add(obj);
-		session.unloadAll(entities);
-	}
-
-	// loads Entity from Database using the still saved ID
-	public static void loadEllie(Session session) {
-		ellie = session.load(Person.class, ellie.getId(), 2);
-	}
-
-	// deletes loaded entity
-	public static void deleteEllie(Session session) {
-		session.delete(ellie);
-	}
+  // deletes loaded entity
+  public static void deleteEllie(Session session) {
+    session.delete(ellie);
+  }
 }
 ```

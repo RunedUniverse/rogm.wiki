@@ -1,4 +1,3 @@
-# Tutorial
 This tutorial provides a quick start guide into using ROGM 2.1.x
 
 > The tutorial will demonstrate the usuage with the **Neo4j Database Module**
@@ -6,7 +5,7 @@ This tutorial provides a quick start guide into using ROGM 2.1.x
 ## Maven Dependencies
 > All of ROGMs packages are distributed through Maven
 
-After creating a Java-Maven Project you have to add RunedUniverse's Maven Repository to the `<repositories/>` section of your `pom.xml` File. Additionally the respective Database Module has to be added within the `<dependencies/>` section.
+After creating a Java-Maven Project you have to add RunedUniverse's Maven Repository to the `<repositories/>` section of your `pom.xml` File. Additionally the respective Database Module has to be added within the `<dependencies/>` and the BOM within the `<dependencyManagement/>` section.
 
 ```xml
 ...
@@ -22,11 +21,23 @@ After creating a Java-Maven Project you have to add RunedUniverse's Maven Reposi
 <dependencies>
   <!-- Module: Neo4j -->
   <dependency>
-    <groupId>net.runeduniverse.libs.rogm.modules</groupId>
-    <artifactId>neo4j</artifactId>
-    <version>2.1.1</version>
+    <groupId>net.runeduniverse.lib.rogm.modules</groupId>
+    <artifactId>rogm-modules-neo4j</artifactId>
   </dependency>
 </dependencies>
+
+<!--Import latest versions via BOM -->
+<dependencyManagement>
+	<dependencies>
+		<dependency>
+			<groupId>net.runeduniverse.lib.rogm</groupId>
+			<artifactId>rogm-bom</artifactId>
+			<version>2.1.1</version>
+			<type>pom</type>
+			<scope>import</scope>
+		</dependency>
+	</dependencies>
+</dependencyManagement>
 ```
 
 ## Models
@@ -36,10 +47,10 @@ within one or more packages. We are using the package `net.example.model` for al
 
 We recommend creating an abstract class to handle the `@Id` from one central location.
 
-```Java
+```java
 package net.example.model;
 
-import net.runeduniverse.libs.rogm.annotations.*;
+import net.runeduniverse.lib.rogm.annotations.*;
 
 @NodeEntity
 public abstract class AEntity {
@@ -54,10 +65,10 @@ public abstract class AEntity {
 }
 ```
 
-```Java
+```java
 package net.example.model.relations;
 
-import net.runeduniverse.libs.rogm.annotations.*;
+import net.runeduniverse.lib.rogm.annotations.*;
 
 @RelationshipEntity
 public abstract class ARelationEntity {
@@ -70,10 +81,10 @@ public abstract class ARelationEntity {
 
 All child nodes and relations of the above abstract classes will inherit the entity annotation of the abstract class.
 
-```Java
+```java
 package net.example.model;
 
-import net.runeduniverse.libs.rogm.annotations.*;
+import net.runeduniverse.lib.rogm.annotations.*;
 
 public class Person extends AEntity {
 
@@ -122,12 +133,12 @@ public class Person extends AEntity {
 }
 ```
 
-```Java
+```java
 package net.example.model;
 
 import java.util.HashSet;
 import java.util.Set;
-import net.runeduniverse.libs.rogm.annotations.Relationship;
+import net.runeduniverse.lib.rogm.annotations.Relationship;
 
 import net.example.model.relations.ActorPlaysPersonRelation;
 
@@ -151,10 +162,10 @@ public class Actor extends Person {
 
 ```
 
-```Java
+```java
 package net.example.model.relations;
 
-import net.runeduniverse.libs.rogm.annotations.*;
+import net.runeduniverse.lib.rogm.annotations.*;
 
 import net.example.model.Actor;
 import net.example.model.Person;
@@ -186,8 +197,8 @@ package net.example;
 import java.util.HashSet;
 import java.util.Set;
 
-import net.runeduniverse.libs.rogm.Configuration;
-import net.runeduniverse.libs.rogm.Session;
+import net.runeduniverse.lib.rogm.Configuration;
+import net.runeduniverse.lib.rogm.Session;
 import net.example.model.Actor;
 import net.example.model.Person;
 import net.example.model.relations.ActorPlaysPersonRelation;

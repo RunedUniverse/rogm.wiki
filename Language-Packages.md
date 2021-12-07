@@ -1,4 +1,3 @@
-# Language
 The Language Packages are used to translate any IFilter
 to the respective Database Language.
 
@@ -13,8 +12,8 @@ The Cypher Language Package translates any IFilters to the
 ```xml
 <!-- Language: Cypher -->
 <dependency>
-  <groupId>net.runeduniverse.libs.rogm.lang</groupId>
-  <artifactId>cypher</artifactId>
+  <groupId>net.runeduniverse.lib.rogm.lang</groupId>
+  <artifactId>rogm-lang-cypher</artifactId>
   <version>2.1.1</version>
 </dependency>
 ```

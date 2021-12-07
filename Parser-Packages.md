@@ -1,4 +1,3 @@
-# Parser
 The Parser Packages provide the ability to serialize/deserialize Objects to/from Strings.
 
 available Parser Packages:
@@ -12,8 +11,8 @@ The JSON Parser Package de-/serializes any Object from/to Strings as defined by 
 ```xml
 <!-- Parser: JSON -->
 <dependency>
-  <groupId>net.runeduniverse.libs.rogm.parser</groupId>
-  <artifactId>json</artifactId>
+  <groupId>net.runeduniverse.lib.rogm.parser</groupId>
+  <artifactId>rogm-parser-json</artifactId>
   <version>2.1.1</version>
 </dependency>
 ```

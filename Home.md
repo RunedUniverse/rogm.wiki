@@ -2,7 +2,7 @@
 ROGM is an OGM (**O**bject oriented **G**raph **M**odel) library for use in Java projects.
 We recommend using it in non-Spring projects!
 
-[Jump to Tutorial](Tutorial#tutorial)
+[Jump to Tutorial](Tutorial)
 
 ## Packages
 ROGM is split into several packages, which are split in 5 Main Categories:
@@ -12,9 +12,10 @@ ROGM is split into several packages, which are split in 5 Main Categories:
 + [Database Module](#database-module)
 + [Passive Module](#passive-module)
 
+### Maven Repository:
 All packages are distributed through Maven
 
-**Maven Repository:**
+**RunedUniverse: Releases**
 ```xml
 <repository>
   <id>runeduniverse-releases</id>
@@ -22,16 +23,46 @@ All packages are distributed through Maven
 </repository>
 ```
 
+**RunedUniverse: Development**<br>
+<ins>Feeling experimental?</ins><br>
+*Try the dev-repo!*
+> *be ware it might bite*
+```xml
+<repository>
+  <id>runeduniverse-development</id>
+  <url>https://nexus.runeduniverse.net/repository/maven-development/</url>
+</repository>
+```
+
+### Bill of Materials (BOM)
+<ins>Tired of searching for compatible versions?</ins><br>
+*Import the latest versions in **1** go!*
+```xml
+<!-- ROGM BOM -->
+<dependencyManagement>
+	<dependencies>
+		<dependency>
+			<groupId>net.runeduniverse.lib.rogm</groupId>
+			<artifactId>rogm-bom</artifactId>
+			<version>2.1.1</version>
+			<type>pom</type>
+			<scope>import</scope>
+		</dependency>
+	</dependencies>
+</dependencyManagement>
+```
+**It is recommended to always use the most up to date version of BOM**
+
 ### Core
 The Core Package provides the general functionality of ROGM and
-can be freely combined with any other **Database Module**.
+can be freely combined with any **Database Module**.
 
 **Maven Dependency:**
 ```xml
 <!-- ROGM CORE -->
 <dependency>
-  <groupId>net.runeduniverse.libs.rogm</groupId>
-  <artifactId>core</artifactId>
+  <groupId>net.runeduniverse.lib.rogm</groupId>
+  <artifactId>rogm-core</artifactId>
   <version>2.1.1</version>
 </dependency>
 ```

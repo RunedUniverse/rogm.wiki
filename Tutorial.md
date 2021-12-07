@@ -28,15 +28,15 @@ After creating a Java-Maven Project you have to add RunedUniverse's Maven Reposi
 
 <!--Import latest versions via BOM -->
 <dependencyManagement>
-	<dependencies>
-		<dependency>
-			<groupId>net.runeduniverse.lib.rogm</groupId>
-			<artifactId>rogm-bom</artifactId>
-			<version>2.1.1</version>
-			<type>pom</type>
-			<scope>import</scope>
-		</dependency>
-	</dependencies>
+  <dependencies>
+    <dependency>
+      <groupId>net.runeduniverse.lib.rogm</groupId>
+      <artifactId>rogm-bom</artifactId>
+      <version>2.1.1</version>
+      <type>pom</type>
+      <scope>import</scope>
+    </dependency>
+  </dependencies>
 </dependencyManagement>
 ```
 

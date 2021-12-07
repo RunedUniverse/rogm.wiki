@@ -40,15 +40,15 @@ All packages are distributed through Maven
 ```xml
 <!-- ROGM BOM -->
 <dependencyManagement>
-	<dependencies>
-		<dependency>
-			<groupId>net.runeduniverse.lib.rogm</groupId>
-			<artifactId>rogm-bom</artifactId>
-			<version>2.1.1</version>
-			<type>pom</type>
-			<scope>import</scope>
-		</dependency>
-	</dependencies>
+  <dependencies>
+    <dependency>
+      <groupId>net.runeduniverse.lib.rogm</groupId>
+      <artifactId>rogm-bom</artifactId>
+      <version>2.1.1</version>
+      <type>pom</type>
+      <scope>import</scope>
+    </dependency>
+  </dependencies>
 </dependencyManagement>
 ```
 **It is recommended to always use the most up to date version of BOM**

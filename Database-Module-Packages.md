@@ -15,6 +15,6 @@ by utilizing the [Neo4j Java Driver](https://github.com/neo4j/neo4j-java-driver#
 <dependency>
   <groupId>net.runeduniverse.lib.rogm.lang</groupId>
   <artifactId>rogm-lang-cypher</artifactId>
-  <version>2.1.1</version>
+  <version>2.1.2</version>
 </dependency>
 ```

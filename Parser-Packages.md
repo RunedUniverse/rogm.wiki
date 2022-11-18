@@ -13,7 +13,7 @@ The JSON Parser Package de-/serializes any Object from/to Strings as defined by 
 <dependency>
   <groupId>net.runeduniverse.lib.rogm.parser</groupId>
   <artifactId>rogm-parser-json</artifactId>
-  <version>2.1.1</version>
+  <version>2.1.2</version>
 </dependency>
 ```
 

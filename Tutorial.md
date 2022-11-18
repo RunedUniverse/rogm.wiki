@@ -9,14 +9,6 @@ After creating a Java-Maven Project you have to add RunedUniverse's Maven Reposi
 
 ```xml
 ...
-<repositories>
-  <repository>
-    <id>runeduniverse-releases</id>
-    <url>https://nexus.runeduniverse.net/repository/maven-releases/</url>
-  </repository>
-</repositories>
-
-...
 
 <dependencies>
   <!-- Module: Neo4j -->
@@ -32,7 +24,7 @@ After creating a Java-Maven Project you have to add RunedUniverse's Maven Reposi
     <dependency>
       <groupId>net.runeduniverse.lib.rogm</groupId>
       <artifactId>rogm-bom</artifactId>
-      <version>2.1.1</version>
+      <version>2.1.2</version>
       <type>pom</type>
       <scope>import</scope>
     </dependency>
@@ -191,6 +183,7 @@ public class ActorPlaysPersonRelation extends ARelationEntity {
 
 ## Usuage
 To get a Session with which you can save entities (objects of the before defined [models](#models)) you have to create and configure the Configuration of the required Database Module and initialize a Pipeline/Session with it. It is important to add the module packages with the `.addPackage(String)` method and their ClassLoader by using the `.addClassLoader(ClassLoader)` before creating the Pipeline/Session!
+
 ```java
 package net.example;
 

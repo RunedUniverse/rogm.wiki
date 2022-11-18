@@ -14,7 +14,7 @@ The Cypher Language Package translates any IFilters to the
 <dependency>
   <groupId>net.runeduniverse.lib.rogm.lang</groupId>
   <artifactId>rogm-lang-cypher</artifactId>
-  <version>2.1.1</version>
+  <version>2.1.2</version>
 </dependency>
 ```
 

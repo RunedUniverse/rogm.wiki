@@ -44,7 +44,7 @@ All packages are distributed through Maven
     <dependency>
       <groupId>net.runeduniverse.lib.rogm</groupId>
       <artifactId>rogm-bom</artifactId>
-      <version>2.1.1</version>
+      <version>2.1.2</version>
       <type>pom</type>
       <scope>import</scope>
     </dependency>
@@ -63,7 +63,7 @@ can be freely combined with any **Database Module**.
 <dependency>
   <groupId>net.runeduniverse.lib.rogm</groupId>
   <artifactId>rogm-core</artifactId>
-  <version>2.1.1</version>
+  <version>2.1.2</version>
 </dependency>
 ```
 
